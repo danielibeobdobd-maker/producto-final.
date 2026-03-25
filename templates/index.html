@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ App del Clima</h1>
+            <p>Consulta el clima actual en cualquier ciudad del mundo</p>
+        </header>
+
+        <main>
+            <form action="/weather" method="POST" class="search-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        name="location" 
+                        placeholder="Ej: Madrid, España" 
+                        required
+                        value="{{ request.form.location if request.form.location }}"
+                    >
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+
+            {% if error %}
+            <div class="error-message">
+                ⚠️ {{ error }}
+            </div>
+            {% endif %}
+
+            {% if weather_data %}
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h2>{{ location_name }}</h2>
+                    <div class="weather-icon-large">{{ weather_data.weather_icon }}</div>
+                </div>
+                
+                <div class="temperature-main">
+                    <span class="temp">{{ weather_data.temperature }}</span>
+                    <span class="temp-unit">{{ weather_data.units.temperature_2m }}</span>
+                </div>
+                
+                <div class="weather-description">
+                    {{ weather_data.weather_description }}
+                </div>
+                
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Sensación térmica</span>
+                        <span class="detail-value">{{ weather_data.feels_like }} {{ weather_data.units.apparent_temperature }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Humedad</span>
+                        <span class="detail-value">{{ weather_data.humidity }} {{ weather_data.units.relative_humidity_2m }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Precipitación</span>
+                        <span class="detail-value">{{ weather_data.precipitation }} {{ weather_data.units.precipitation }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Viento</span>
+                        <span class="detail-value">{{ weather_data.wind_speed }} {{ weather_data.units.wind_speed_10m }}</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="detail-label">Dirección del viento</span>
+                        <span class="detail-value">{{ weather_data.wind_direction }}°</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>Datos proporcionados por <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a> y 
+            <a href="https://www.openstreetmap.org/" target="_blank">OpenStreetMap</a></p>
+            <p class="disclaimer">© 2024 App del Clima - Proyecto educativo</p>
+        </footer>
+    </div>
+</body>
+</html>
